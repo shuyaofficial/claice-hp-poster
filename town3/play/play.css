@@ -1,0 +1,20 @@
+/* 区間3・担当B：歩く・カメラ・主人公の画面の部品（スマホの十字のボタン・跳ぶ・視点・一人称の点）。
+   区間2の town.css「区間2・操作」と同じ形（本人の答え：十字のボタン）。C（town3.css）に合わせて移してよい。
+   出す条件：#town（.town）に has-pad（指の太さ・幅 600px 以下・?pad=1）と is-live があり、中の場面（is-room）でない時。 */
+.town-pad, .town-pad-act { display: none; }
+.town.has-pad.is-live:not(.is-room) .town-pad { position: absolute; z-index: 5; left: max(10px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); display: grid; grid-template: repeat(3, 52px) / repeat(3, 52px); gap: 2px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.town.has-pad.is-live:not(.is-room) .town-pad-act { position: absolute; z-index: 5; right: max(10px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 10px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.town-pad-btn { position: relative; width: 52px; height: 52px; padding: 0; border: 2px solid #fff7ea; border-radius: 12px; background: rgba(30, 43, 80, .72); color: var(--poster-cream, #f6ead6); cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .28); touch-action: none; -webkit-tap-highlight-color: transparent; }
+.town-pad-btn::before { content: ""; position: absolute; left: 50%; top: 50%; width: 0; height: 0; border-style: solid; border-width: 0 10px 14px 10px; border-color: transparent transparent currentColor transparent; transform: translate(-50%, -60%) rotate(var(--r, 0deg)); transform-origin: 50% 60%; }
+.town-pad-btn[data-dir="up"] { grid-area: 1 / 2; }
+.town-pad-btn[data-dir="left"] { grid-area: 2 / 1; --r: -90deg; }
+.town-pad-btn[data-dir="right"] { grid-area: 2 / 3; --r: 90deg; }
+.town-pad-btn[data-dir="down"] { grid-area: 3 / 2; --r: 180deg; }
+.town-pad-btn.is-on, .town-pad-btn:active { background: var(--poster-amber, #e8a33a); color: var(--poster-navy, #1e2b50); }
+.town-jump, .town-view { min-width: 64px; min-height: 64px; padding: 6px 10px; border: 2px solid #fff7ea; border-radius: 999px; background: var(--poster-red, #d9542f); color: #fff7ea; font: 700 14px/1.2 var(--font-ja, sans-serif); cursor: pointer; box-shadow: 0 3px 10px rgba(0, 0, 0, .3); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.town-jump { min-width: 72px; min-height: 72px; font-size: 15px; }
+.town-view { min-width: 56px; min-height: 48px; background: rgba(30, 43, 80, .78); }
+.town-view[aria-pressed="true"] { background: var(--poster-amber, #e8a33a); color: var(--poster-navy, #1e2b50); }
+.town-jump:active { background: var(--poster-amber, #e8a33a); color: var(--poster-navy, #1e2b50); }
+/* 一人称：主人公は消える。画面の真ん中に小さな点 */
+.town.is-first.is-live:not(.is-room)::before { content: ""; position: absolute; z-index: 3; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: rgba(255, 247, 234, .85); box-shadow: 0 0 0 1.5px rgba(30, 43, 80, .5); pointer-events: none; }

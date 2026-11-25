@@ -1,0 +1,599 @@
+{
+ "w": 1536,
+ "h": 1024,
+ "source": "prep",
+ "cutouts": [
+  {
+   "id": "person_01",
+   "kind": "person",
+   "src": "town/assets/cut/person_01.webp",
+   "bbox": [
+    320,
+    651,
+    50,
+    84
+   ],
+   "foot": [
+    343.0,
+    732
+   ]
+  },
+  {
+   "id": "person_02",
+   "kind": "person",
+   "src": "town/assets/cut/person_02.webp",
+   "bbox": [
+    351,
+    628,
+    38,
+    65
+   ],
+   "foot": [
+    376.5,
+    690
+   ]
+  },
+  {
+   "id": "person_03",
+   "kind": "person",
+   "src": "town/assets/cut/person_03.webp",
+   "bbox": [
+    398,
+    619,
+    26,
+    74
+   ],
+   "foot": [
+    408.6,
+    690
+   ]
+  },
+  {
+   "id": "person_04",
+   "kind": "person",
+   "src": "town/assets/cut/person_04.webp",
+   "bbox": [
+    361,
+    718,
+    95,
+    132
+   ],
+   "foot": [
+    407.4,
+    847
+   ]
+  },
+  {
+   "id": "person_05",
+   "kind": "person",
+   "src": "town/assets/cut/person_05.webp",
+   "bbox": [
+    531,
+    715,
+    194,
+    167
+   ],
+   "foot": [
+    616.5,
+    878
+   ]
+  },
+  {
+   "id": "person_06",
+   "kind": "person",
+   "src": "town/assets/cut/person_06.webp",
+   "bbox": [
+    633,
+    621,
+    95,
+    79
+   ],
+   "foot": [
+    693.6,
+    697
+   ]
+  },
+  {
+   "id": "person_07",
+   "kind": "person",
+   "src": "town/assets/cut/person_07.webp",
+   "bbox": [
+    737,
+    696,
+    58,
+    105
+   ],
+   "foot": [
+    768.4,
+    797
+   ]
+  },
+  {
+   "id": "person_08",
+   "kind": "person",
+   "src": "town/assets/cut/person_08.webp",
+   "bbox": [
+    818,
+    667,
+    77,
+    83
+   ],
+   "foot": [
+    844.5,
+    747
+   ]
+  },
+  {
+   "id": "tree_01",
+   "kind": "tree",
+   "src": "town/assets/cut/tree_01.webp",
+   "bbox": [
+    419,
+    494,
+    219,
+    213
+   ],
+   "foot": [
+    522,
+    704
+   ]
+  },
+  {
+   "id": "tree_02",
+   "kind": "tree",
+   "src": "town/assets/cut/tree_02.webp",
+   "bbox": [
+    104,
+    827,
+    252,
+    197
+   ],
+   "foot": [
+    205,
+    1024
+   ]
+  },
+  {
+   "id": "tree_04",
+   "kind": "tree",
+   "src": "town/assets/cut/tree_04.webp",
+   "bbox": [
+    192,
+    634,
+    70,
+    156
+   ],
+   "foot": [
+    228,
+    787
+   ]
+  },
+  {
+   "id": "tree_05",
+   "kind": "tree",
+   "src": "town/assets/cut/tree_05.webp",
+   "bbox": [
+    350,
+    490,
+    86,
+    75
+   ],
+   "foot": [
+    386,
+    562
+   ]
+  },
+  {
+   "id": "tree_06",
+   "kind": "tree",
+   "src": "town/assets/cut/tree_06.webp",
+   "bbox": [
+    835,
+    513,
+    106,
+    134
+   ],
+   "foot": [
+    890,
+    644
+   ]
+  },
+  {
+   "id": "tree_07",
+   "kind": "tree",
+   "src": "town/assets/cut/tree_07.webp",
+   "bbox": [
+    1160,
+    620,
+    151,
+    136
+   ],
+   "foot": [
+    1222,
+    753
+   ]
+  },
+  {
+   "id": "tree_08",
+   "kind": "tree",
+   "src": "town/assets/cut/tree_08.webp",
+   "bbox": [
+    1289,
+    541,
+    91,
+    106
+   ],
+   "foot": [
+    1333,
+    644
+   ]
+  },
+  {
+   "id": "tree_09",
+   "kind": "tree",
+   "src": "town/assets/cut/tree_09.webp",
+   "bbox": [
+    1025,
+    723,
+    127,
+    166
+   ],
+   "foot": [
+    1085,
+    886
+   ]
+  },
+  {
+   "id": "tree_10",
+   "kind": "tree",
+   "src": "town/assets/cut/tree_10.webp",
+   "bbox": [
+    933,
+    706,
+    99,
+    149
+   ],
+   "foot": [
+    987,
+    852
+   ]
+  },
+  {
+   "id": "tree_11",
+   "kind": "tree",
+   "src": "town/assets/cut/tree_11.webp",
+   "bbox": [
+    682,
+    507,
+    74,
+    104
+   ],
+   "foot": [
+    735,
+    608
+   ]
+  },
+  {
+   "id": "tree_12",
+   "kind": "tree",
+   "src": "town/assets/cut/tree_12.webp",
+   "bbox": [
+    1049,
+    926,
+    216,
+    98
+   ],
+   "foot": [
+    1150,
+    1024
+   ]
+  },
+  {
+   "id": "lamp_01",
+   "kind": "lamp",
+   "src": "town/assets/cut/lamp_01.webp",
+   "bbox": [
+    293,
+    712,
+    22,
+    82
+   ],
+   "foot": [
+    303.0,
+    791
+   ]
+  },
+  {
+   "id": "lamp_02",
+   "kind": "lamp",
+   "src": "town/assets/cut/lamp_02.webp",
+   "bbox": [
+    470,
+    894,
+    28,
+    130
+   ],
+   "foot": [
+    483.5,
+    1024
+   ]
+  },
+  {
+   "id": "lamp_03",
+   "kind": "lamp",
+   "src": "town/assets/cut/lamp_03.webp",
+   "bbox": [
+    769,
+    603,
+    18,
+    50
+   ],
+   "foot": [
+    777.9,
+    650
+   ]
+  },
+  {
+   "id": "lamp_04",
+   "kind": "lamp",
+   "src": "town/assets/cut/lamp_04.webp",
+   "bbox": [
+    437,
+    478,
+    17,
+    65
+   ],
+   "foot": [
+    445.6,
+    540
+   ]
+  },
+  {
+   "id": "lamp_05",
+   "kind": "lamp",
+   "src": "town/assets/cut/lamp_05.webp",
+   "bbox": [
+    399,
+    415,
+    17,
+    48
+   ],
+   "foot": [
+    407.5,
+    460
+   ]
+  },
+  {
+   "id": "lamp_06",
+   "kind": "lamp",
+   "src": "town/assets/cut/lamp_06.webp",
+   "bbox": [
+    603,
+    433,
+    14,
+    35
+   ],
+   "foot": [
+    609.9,
+    465
+   ]
+  },
+  {
+   "id": "lamp_07",
+   "kind": "lamp",
+   "src": "town/assets/cut/lamp_07.webp",
+   "bbox": [
+    668,
+    560,
+    15,
+    50
+   ],
+   "foot": [
+    675.2,
+    607
+   ]
+  },
+  {
+   "id": "lamp_08",
+   "kind": "lamp",
+   "src": "town/assets/cut/lamp_08.webp",
+   "bbox": [
+    1150,
+    751,
+    21,
+    74
+   ],
+   "foot": [
+    1159.9,
+    822
+   ]
+  },
+  {
+   "id": "lamp_09",
+   "kind": "lamp",
+   "src": "town/assets/cut/lamp_09.webp",
+   "bbox": [
+    1419,
+    546,
+    18,
+    69
+   ],
+   "foot": [
+    1428.5,
+    612
+   ]
+  }
+ ],
+ "clouds": [
+  {
+   "id": "cloud_0",
+   "src": "town/assets/clouds/cloud_0.webp",
+   "bbox": [
+    10,
+    0,
+    265,
+    73
+   ]
+  },
+  {
+   "id": "cloud_1",
+   "src": "town/assets/clouds/cloud_1.webp",
+   "bbox": [
+    385,
+    2,
+    185,
+    56
+   ]
+  },
+  {
+   "id": "cloud_2",
+   "src": "town/assets/clouds/cloud_2.webp",
+   "bbox": [
+    650,
+    24,
+    165,
+    54
+   ]
+  },
+  {
+   "id": "cloud_3",
+   "src": "town/assets/clouds/cloud_3.webp",
+   "bbox": [
+    900,
+    0,
+    195,
+    66
+   ]
+  }
+ ],
+ "dcCloud": {
+  "src": "town/assets/clouds/dc_cloud.webp",
+  "bbox": [
+   88,
+   108,
+   214,
+   150
+  ]
+ },
+ "cleanplate": {
+  "src": "town/assets/cleanplate.webp",
+  "w": 3072,
+  "h": 2048,
+  "bytes": 1246450
+ },
+ "hero": {
+  "src": "town/assets/hero/walker.webp",
+  "w": 110,
+  "h": 280,
+  "legs": null,
+  "full": true
+ },
+ "rooms": {
+  "business": {
+   "layers": [
+    {
+     "src": "town/assets/rooms/business/l0_sky.webp",
+     "z": 0
+    },
+    {
+     "src": "town/assets/rooms/business/l1_clouds.webp",
+     "z": 1
+    },
+    {
+     "src": "town/assets/rooms/business/l2_building.webp",
+     "z": 2
+    },
+    {
+     "src": "town/assets/rooms/business/l3_people.webp",
+     "z": 3
+    },
+    {
+     "src": "town/assets/rooms/business/l4_trees.webp",
+     "z": 4
+    }
+   ],
+   "w": 1536,
+   "h": 1024
+  }
+ },
+ "ext": {
+  "src": "town/assets/fills/ext.webp",
+  "rect": [
+   -600,
+   -400,
+   2136,
+   1424
+  ],
+  "cover": {
+   "x0": -600,
+   "x1": 2136,
+   "y0": -400,
+   "y1": 1424
+  },
+  "bytes": 184360,
+  "names": [
+   "sky_top",
+   "right",
+   "left",
+   "bottom"
+  ]
+ },
+ "beh": {
+  "src": "town/assets/fills/beh.webp",
+  "rects": [
+   [
+    0.6106770833333334,
+    0.349609375,
+    0.8802083333333334,
+    0.623046875
+   ],
+   [
+    0.006510416666666667,
+    0.40625,
+    0.23697916666666666,
+    0.76171875
+   ],
+   [
+    0.23828125,
+    0.5810546875,
+    0.5026041666666666,
+    0.771484375
+   ]
+  ],
+  "atlas": [
+   [
+    0.0,
+    0.23076923076923073,
+    0.350253807106599,
+    1.0
+   ],
+   [
+    0.35250987027636776,
+    0.0,
+    0.6520022560631697,
+    1.0
+   ],
+   [
+    0.6542583192329385,
+    0.4652014652014652,
+    0.9977439368302312,
+    1.0
+   ]
+  ],
+  "names": [
+   "behind_edu",
+   "behind_dc",
+   "behind_about"
+  ],
+  "bytes": 84384
+ },
+ "fills_used": {
+  "sky_top": "sky_top_gpt",
+  "right": "right_gpt",
+  "left": "left_gpt",
+  "bottom": "bottom_gpt",
+  "behind_edu": "behind_edu_gpt",
+  "behind_dc": "behind_dc_gpt",
+  "behind_about": "behind_about_gpt"
+ }
+}

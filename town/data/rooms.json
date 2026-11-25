@@ -1,0 +1,189 @@
+{
+ "_note": "中の場面（入る時にだけ読む。開いた時の 3MB の外）。layers は奥→手前、d は動く量（0＝奥・1＝手前）。元の絵は 素材/画風の正/ の見出し帯・挿絵（1536x1024）。作り方は tools/prep/room_layers.py。",
+ "rooms": {
+  "business": {
+   "source": "03_見出し帯_business.png",
+   "w": 1536,
+   "h": 1024,
+   "pos": "50% 45%",
+   "posTall": "50% 45%",
+   "layers": [
+    {
+     "src": "town/assets/rooms/business/l0_sky.webp",
+     "z": 0,
+     "d": 0.0,
+     "bytes": 16408
+    },
+    {
+     "src": "town/assets/rooms/business/l1_clouds.webp",
+     "z": 1,
+     "d": 0.25,
+     "bytes": 22420
+    },
+    {
+     "src": "town/assets/rooms/business/l2_building.webp",
+     "z": 2,
+     "d": 0.5,
+     "bytes": 235334
+    },
+    {
+     "src": "town/assets/rooms/business/l3_people.webp",
+     "z": 3,
+     "d": 0.75,
+     "bytes": 18630
+    },
+    {
+     "src": "town/assets/rooms/business/l4_trees.webp",
+     "z": 4,
+     "d": 1.0,
+     "bytes": 22092
+    }
+   ],
+   "bytes": 314884
+  },
+  "education": {
+   "source": "03_見出し帯_education.png",
+   "w": 1536,
+   "h": 1024,
+   "pos": "50% 40%",
+   "posTall": "56% 45%",
+   "layers": [
+    {
+     "src": "town/assets/rooms/education/l0_room.webp",
+     "z": 0,
+     "d": 0.0,
+     "bytes": 124346
+    },
+    {
+     "src": "town/assets/rooms/education/l1_people.webp",
+     "z": 1,
+     "d": 0.333,
+     "bytes": 113262
+    },
+    {
+     "src": "town/assets/rooms/education/l2_desk.webp",
+     "z": 2,
+     "d": 0.667,
+     "bytes": 69652
+    },
+    {
+     "src": "town/assets/rooms/education/l3_plant.webp",
+     "z": 3,
+     "d": 1.0,
+     "bytes": 14056
+    }
+   ],
+   "bytes": 321316
+  },
+  "photo": {
+   "source": "04_挿絵_photo.png",
+   "w": 1536,
+   "h": 1024,
+   "pos": "50% 50%",
+   "posTall": "50% 38%",
+   "paper": true,
+   "bg": "#fce9ca",
+   "layers": [
+    {
+     "src": "town/assets/rooms/photo/l0_paper.webp",
+     "z": 0,
+     "d": 0.0,
+     "bytes": 3034
+    },
+    {
+     "src": "town/assets/rooms/photo/l1_back.webp",
+     "z": 1,
+     "d": 0.333,
+     "bytes": 79816
+    },
+    {
+     "src": "town/assets/rooms/photo/l2_front.webp",
+     "z": 2,
+     "d": 0.667,
+     "bytes": 96764
+    },
+    {
+     "src": "town/assets/rooms/photo/l3_grill.webp",
+     "z": 3,
+     "d": 1.0,
+     "bytes": 28044
+    }
+   ],
+   "bytes": 207658
+  },
+  "recruit": {
+   "source": "03_見出し帯_recruit.png",
+   "w": 1536,
+   "h": 1024,
+   "pos": "50% 40%",
+   "posTall": "80% 45%",
+   "layers": [
+    {
+     "src": "town/assets/rooms/recruit/l0_sky.webp",
+     "z": 0,
+     "d": 0.0,
+     "bytes": 60934
+    },
+    {
+     "src": "town/assets/rooms/recruit/l1_building.webp",
+     "z": 1,
+     "d": 0.25,
+     "bytes": 159224
+    },
+    {
+     "src": "town/assets/rooms/recruit/l2_people.webp",
+     "z": 2,
+     "d": 0.5,
+     "bytes": 45180
+    },
+    {
+     "src": "town/assets/rooms/recruit/l3_man.webp",
+     "z": 3,
+     "d": 0.75,
+     "bytes": 34324
+    },
+    {
+     "src": "town/assets/rooms/recruit/l4_front.webp",
+     "z": 4,
+     "d": 1.0,
+     "bytes": 35056
+    }
+   ],
+   "bytes": 334718
+  },
+  "about": {
+   "source": "03_見出し帯_about.png",
+   "w": 1536,
+   "h": 1024,
+   "pos": "50% 45%",
+   "posTall": "50% 50%",
+   "layers": [
+    {
+     "src": "town/assets/rooms/about/l0_sky.webp",
+     "z": 0,
+     "d": 0.0,
+     "bytes": 42158
+    },
+    {
+     "src": "town/assets/rooms/about/l1_town.webp",
+     "z": 1,
+     "d": 0.333,
+     "bytes": 154566
+    },
+    {
+     "src": "town/assets/rooms/about/l2_people.webp",
+     "z": 2,
+     "d": 0.667,
+     "bytes": 53114
+    },
+    {
+     "src": "town/assets/rooms/about/l3_plants.webp",
+     "z": 3,
+     "d": 1.0,
+     "bytes": 13076
+    }
+   ],
+   "bytes": 262914
+  }
+ }
+}

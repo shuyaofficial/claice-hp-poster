@@ -1,0 +1,180 @@
+/* 区間3「仕事の地図」の3Dの街：画面の部品（担当C）。#town（.town.t3）の中だけに効く。
+   今のサイト（トップの home-edition）の見た目に合わせる：紺 #1e2b50・生成り #f6ead6・紙 #fffaf2・赤 #d9542f・琥珀 #e8a33a、
+   見出しは明朝（--display-face）、本文は --font-ja、ボタンは丸い端（999px）、影はサイトの --shadow の形。
+   区間2の town.css と一緒に読まれても崩れないよう、DOM の約束の名前は .town.t3 で上書きし、中の部品は t3- の名前にする。 */
+.town.t3 { position: fixed; inset: 0; overflow: hidden; } /* 担当A の #town の地が無い時のため（区間2の town.css と同じ） */
+.town.t3 {
+  --t3-navy: var(--poster-navy, #1e2b50);
+  --t3-navy-deep: var(--poster-navy-deep, #18233f);
+  --t3-cream: var(--poster-cream, #f6ead6);
+  --t3-paper: #fffaf2;
+  --t3-amber: var(--poster-amber, #e8a33a);
+  --t3-red: var(--poster-red, #d9542f);
+  --t3-ink2: #45506a;
+  --t3-line: #e7dccb;
+  --t3-display: var(--display-face, "Hiragino Mincho ProN", "Yu Mincho", YuMincho, serif);
+  --t3-sans: var(--font-ja, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif);
+  --t3-en: var(--font-en, "Avenir Next", "Helvetica Neue", "Segoe UI", Arial, sans-serif);
+  --t3-ease: cubic-bezier(.2, .8, .2, 1);
+  --t3-shadow: 0 1px 2px rgba(28, 38, 54, .1), 0 8px 24px rgba(28, 38, 54, .16);
+  --t3-shadow-lg: 0 2px 4px rgba(18, 26, 44, .12), 0 24px 64px rgba(18, 26, 44, .32);
+  font-family: var(--t3-sans);
+  color: var(--t3-navy);
+}
+.town.t3 :focus-visible { outline: 3px solid var(--t3-amber); outline-offset: 3px; }
+
+/* ── 題・地図に戻る・状態 ── */
+.town.t3 .town-title { position: absolute; z-index: 6; top: 14px; left: 16px; margin: 0; display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 18px 6px 14px; border-radius: 999px; background: rgba(255, 250, 242, .95); color: var(--t3-navy); font: 700 15px/1.3 var(--t3-display); letter-spacing: .02em; box-shadow: var(--t3-shadow); }
+.town.t3 .town-title::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--t3-red); flex: none; }
+.town.t3 .town-close { position: absolute; z-index: 6; top: 12px; right: 14px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px 0 16px; border: 1.5px solid var(--t3-navy); border-radius: 999px; background: var(--t3-navy); color: var(--t3-cream); font: 700 14px/1 var(--t3-sans); letter-spacing: .04em; cursor: pointer; box-shadow: var(--t3-shadow); transition: background .16s, color .16s, border-color .16s; }
+.town.t3 .town-close::before { content: ""; width: 12px; height: 12px; flex: none; background: linear-gradient(45deg, transparent 44%, currentColor 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, currentColor 44% 56%, transparent 56%); }
+.town.t3 .town-status { position: absolute; z-index: 5; left: 50%; bottom: 76px; top: auto; transform: translateX(-50%); margin: 0; padding: 8px 18px; border-radius: 999px; background: rgba(255, 250, 242, .95); color: var(--t3-navy); font: 700 14px/1.4 var(--t3-sans); box-shadow: var(--t3-shadow); white-space: nowrap; }
+.town.t3 .town-status:empty { display: none; }
+
+/* ── 操作の案内（画面の下・短く・数秒で薄くなる） ── */
+.town.t3 .town-help { position: absolute; z-index: 5; left: 50%; right: auto; top: auto; bottom: 18px; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; width: max-content; max-width: calc(100% - 32px); margin: 0; padding: 8px 20px; border-radius: 999px; background: rgba(255, 250, 242, .94); color: var(--t3-navy); font: 500 13px/1.5 var(--t3-sans); box-shadow: var(--t3-shadow); opacity: 1; transition: opacity .8s ease; pointer-events: auto; }
+.town.t3 .town-help.is-faint { opacity: .55; }
+.town.t3 .town-help:empty { display: none; }
+.town.t3.is-room .town-help, .town.t3.is-room .town-status { display: none; }
+.town.t3 .t3-help-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.town.t3 .town-help kbd { display: inline-block; min-width: 22px; padding: 1px 7px; border: 1px solid rgba(30, 43, 80, .28); border-bottom-width: 2px; border-radius: 6px; background: #fff; color: var(--t3-navy); font: 700 12px/18px var(--t3-en); text-align: center; letter-spacing: .02em; }
+
+/* スマホ（十字のボタンのある時）：案内は題の下へ（左下・右下はボタン） */
+.town.t3.has-pad .town-help { top: 60px; bottom: auto; padding: 5px 14px; gap: 2px 12px; font-size: 12px; }
+.town.t3.has-pad .town-status { bottom: auto; top: 100px; }
+
+/* ── 行き先の札（button.town-label[data-id]）と、着いた時に一度出る「このページへ」（a.town-go） ── */
+.town.t3 .town-labels { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
+.town.t3 .town-labels[hidden] { display: none; }
+.town.t3.is-room .town-labels { visibility: hidden; }
+.town.t3 .town-tag { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; will-change: transform; }
+.town.t3 .town-label { pointer-events: auto; position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 16px 6px 12px; border: 1px solid rgba(30, 43, 80, .14); border-radius: 999px; background: var(--t3-paper); color: var(--t3-navy); font: 700 14px/1.3 var(--t3-sans); letter-spacing: .02em; white-space: nowrap; cursor: pointer; box-shadow: var(--t3-shadow); transition: background .16s, color .16s; }
+.town.t3 .town-label::before { content: none; } /* 区間2の赤い点（::before）は使わない（.t3-dot にした） */
+.town.t3 .town-label::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 9px; height: 9px; background: inherit; border: inherit; border-width: 0 1px 1px 0; box-shadow: none; transform: translateX(-50%) rotate(45deg); z-index: -1; }
+.town.t3 .t3-dot { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--t3-red); box-shadow: 0 0 0 3px rgba(217, 84, 47, .18); }
+.town.t3 .town-tag.is-target .town-label { background: var(--t3-amber); color: var(--t3-navy); border-color: var(--t3-amber); }
+.town.t3 .town-tag.is-here .t3-dot { background: var(--t3-amber); box-shadow: 0 0 0 3px rgba(232, 163, 58, .3), 0 0 12px rgba(255, 179, 71, .9); }
+.town.t3 .town-tag .town-go { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--t3-red); color: #fff; font: 700 14px/1.2 var(--t3-sans); letter-spacing: .04em; text-decoration: none; box-shadow: 0 6px 16px rgba(176, 68, 42, .32); transition: background .16s; }
+.town.t3 .town-tag .town-go::after { content: "→"; transition: transform .18s var(--t3-ease); }
+.town.t3 .town-tag .town-go[hidden] { display: none; }
+.town.t3 .town-tag .town-go.is-pop { animation: t3-pop .32s var(--t3-ease) both; }
+@keyframes t3-pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* スマホの遠い札：小さな札（点＋向きの三角）。文字は見えないがボタンの中に残す（読み上げ・検査の名前は同じ） */
+.town.t3 .town-tag.is-far .town-label { min-height: 32px; padding: 4px 10px 4px 9px; gap: 6px; opacity: .94; }
+.town.t3 .town-tag.is-far .town-label-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.town.t3 .town-tag.is-far .town-label::after { position: static; left: auto; bottom: auto; width: 0; height: 0; background: none; border: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent var(--t3-navy); transform: rotate(var(--dir, -90deg)); z-index: auto; }
+.town.t3 .town-tag.is-off .town-label::after { position: static; left: auto; bottom: auto; width: 0; height: 0; background: none; border: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent currentColor; transform: rotate(var(--dir, -90deg)); z-index: auto; margin-left: 2px; }
+
+/* ── 中の場面（.town-room）：ぼかした街の上のカード ── */
+.town.t3 .town-room { position: absolute; inset: 0; z-index: 20; display: block; background: none; }
+.town.t3 .town-room[hidden] { display: none; }
+.town.t3 .t3-scrim { position: absolute; inset: 0; background: rgba(24, 35, 63, .34); -webkit-backdrop-filter: blur(9px) saturate(.85); backdrop-filter: blur(9px) saturate(.85); opacity: 0; transition: opacity .28s ease; }
+.town.t3 .t3-card { position: absolute; left: 50%; top: 50%; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); grid-template-areas: "copy frame"; align-items: stretch; width: min(1100px, calc(100% - 80px)); max-height: calc(100% - 48px); margin: 0; overflow: hidden; border-radius: 18px; background: var(--t3-paper); color: var(--t3-navy); box-shadow: var(--t3-shadow-lg); opacity: 0; transform: translate(-50%, calc(-50% + 16px)); transition: opacity .3s ease, transform .42s var(--t3-ease); }
+.town.t3 .town-room.is-open .t3-scrim { opacity: 1; }
+.town.t3 .town-room.is-open .t3-card { opacity: 1; transform: translate(-50%, -50%); }
+.town.t3 .town-room.is-leaving .t3-card { transition-duration: .18s, .18s; transform: translate(-50%, calc(-50% + 8px)); }
+.town.t3 .town-room.is-leaving .t3-scrim { transition-duration: .18s; }
+.town.t3 .t3-grip { display: none; }
+/* 額：絵はカードの中の窓に収める（角丸・細い縁・サイトの挿絵と同じずらした影） */
+.town.t3 .t3-frame { grid-area: frame; position: relative; align-self: center; margin: 18px 18px 18px 0; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 6px; background: #f6e4cc; box-shadow: 5px 5px 0 rgba(30, 43, 80, .16); isolation: isolate; }
+.town.t3 .t3-frame::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(30, 43, 80, .16); pointer-events: none; }
+.town.t3 .t3-art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: var(--art-bg, transparent); }
+.town.t3 .t3-frame.is-contain { background: var(--frame-bg, #fce9ca); }
+.town.t3 .t3-frame.is-contain .t3-art { background: none; }
+.town.t3 .t3-layer { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; user-select: none; -webkit-user-drag: none;
+  transform: translate3d(calc(var(--px, 0) * var(--d, 0) * var(--amp, 10px) * -1), calc(var(--py, 0) * var(--d, 0) * var(--amp, 10px) * -.6), 0) scale(calc(1 + var(--d, 0) * .04));
+  transition: transform .6s var(--t3-ease); }
+/* 文：小見出し（札の（ ）の中）・見出し（行き先の名前）・ボタン2つ。説明の文は足さない */
+.town.t3 .t3-copy { grid-area: copy; display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 40px 32px 40px 42px; }
+.town.t3 .t3-kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; color: #8f3e22; font: 700 13px/1.5 var(--t3-sans); letter-spacing: .08em; }
+.town.t3 .t3-kicker::before { content: ""; width: 26px; height: 1.5px; flex: none; background: currentColor; }
+.town.t3 .t3-kicker[hidden] { display: none; }
+.town.t3 .t3-title { flex: none; margin: 0; padding: 0; background: none; box-shadow: none; text-align: left; color: var(--t3-navy); font: 650 clamp(28px, 2.7vw, 40px)/1.4 var(--t3-display); letter-spacing: -.03em; word-break: auto-phrase; }
+.town.t3 .t3-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--t3-line); }
+.town.t3 .town-room .town-go { display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; box-sizing: border-box; max-width: 100%; min-height: 52px; padding: 12px 22px 12px 24px; border: 1.5px solid var(--t3-navy); border-radius: 28px; background: var(--t3-navy); color: var(--t3-cream); font: 700 15px/1.45 var(--t3-sans); letter-spacing: .03em; text-align: left; text-decoration: none; box-shadow: none; transition: background .16s, color .16s, border-color .16s; }
+.town.t3 .town-room .town-go .t3-go-name { word-break: auto-phrase; }
+.town.t3 .town-room .town-go .t3-go-tail { white-space: nowrap; }
+.town.t3 .town-room .town-go .t3-go-text { flex: 0 1 auto; min-width: 0; }
+.town.t3 .town-room .town-go::after { content: "→"; flex: none; color: var(--t3-amber); font-size: 17px; transition: transform .18s var(--t3-ease); }
+.town.t3 .town-room .town-back { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border: 1.5px solid var(--t3-navy); border-radius: 999px; background: transparent; color: var(--t3-navy); font: 700 14px/1 var(--t3-sans); letter-spacing: .04em; cursor: pointer; transition: background .16s, color .16s; }
+
+/* 比べ用の案：額を上に置いたカード（data-layout="frame"） */
+.town.t3 .town-room[data-layout="frame"] .t3-card { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "frame frame" "copy copy"; width: min(860px, calc(100% - 80px), calc((100vh - 250px) * 1.6 + 36px)); }
+.town.t3 .town-room[data-layout="frame"] .t3-frame { margin: 18px 18px 0; aspect-ratio: 16 / 10; }
+.town.t3 .town-room[data-layout="frame"] .t3-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "kicker actions" "title actions"; align-items: center; column-gap: 28px; padding: 22px 30px 26px; }
+.town.t3 .town-room[data-layout="frame"] .t3-kicker { grid-area: kicker; margin-bottom: 4px; }
+.town.t3 .town-room[data-layout="frame"] .t3-title { grid-area: title; font-size: clamp(24px, 2.2vw, 32px); }
+.town.t3 .town-room[data-layout="frame"] .t3-actions { grid-area: actions; flex-direction: column; align-items: stretch; margin: 0; padding: 0; border: 0; max-width: 340px; }
+
+/* ── スマホ（幅 600px 以下）：下から出るボトムシート。絵は横長の額に収め、見せる所を選ぶ ── */
+@media (max-width: 600px) {
+  .town.t3 .town-title { top: 10px; left: 10px; min-height: 36px; padding: 4px 14px 4px 11px; font-size: 13px; }
+  .town.t3 .town-close { top: 8px; right: 10px; min-height: 44px; padding: 0 14px 0 12px; font-size: 13px; }
+  .town.t3 .town-label { font-size: 12.5px; min-height: 36px; padding: 4px 12px 4px 9px; white-space: normal; max-width: 56vw; text-align: left; border-radius: 18px; }
+  .town.t3 .town-label-text { word-break: auto-phrase; }
+  .town.t3 .town-help { gap: 2px 12px; padding: 6px 14px; font-size: 12px; }
+  .town.t3 .town-room .t3-card, .town.t3 .town-room[data-layout="frame"] .t3-card { left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-height: calc(100% - 64px); grid-template-columns: minmax(0, 1fr); grid-template-areas: "grip" "frame" "copy"; border-radius: 22px 22px 0 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: env(safe-area-inset-bottom); transform: translateY(40px); }
+  .town.t3 .town-room.is-open .t3-card { transform: none; }
+  .town.t3 .town-room.is-leaving .t3-card { transform: translateY(24px); }
+  .town.t3 .t3-grip { grid-area: grip; display: block; justify-self: center; width: 64px; height: 22px; margin: 0; cursor: grab; touch-action: none; position: relative; }
+  .town.t3 .t3-grip::before { content: ""; position: absolute; left: 50%; top: 9px; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: #d6ccbb; }
+  .town.t3 .t3-frame, .town.t3 .town-room[data-layout="frame"] .t3-frame { margin: 0 16px; aspect-ratio: 16 / 11; border-radius: 6px; box-shadow: 4px 4px 0 rgba(30, 43, 80, .16); }
+  .town.t3 .t3-copy, .town.t3 .town-room[data-layout="frame"] .t3-copy { display: flex; flex-direction: column; padding: 16px 20px 18px; }
+  .town.t3 .t3-kicker { margin-bottom: 6px; font-size: 12px; }
+  .town.t3 .t3-title, .town.t3 .town-room[data-layout="frame"] .t3-title { font-size: 24px; }
+  .town.t3 .t3-actions, .town.t3 .town-room[data-layout="frame"] .t3-actions { align-items: stretch; gap: 10px; margin-top: 16px; padding-top: 16px; max-width: none; border-top: 1px solid var(--t3-line); }
+  .town.t3 .town-room .town-go { min-height: 52px; padding: 10px 18px 10px 20px; font-size: 14.5px; }
+  .town.t3 .town-room .town-back { min-height: 48px; }
+}
+/* 縦長のタブレット（幅 601px 以上で縦長）：左右に分けると狭いので、額を上・文を下に積んだカード */
+@media (min-width: 601px) and (max-aspect-ratio: 1 / 1) {
+  .town.t3 .t3-card, .town.t3 .town-room[data-layout="frame"] .t3-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "frame" "copy"; width: min(640px, calc(100% - 64px)); }
+  .town.t3 .t3-frame, .town.t3 .town-room[data-layout="frame"] .t3-frame { margin: 18px 18px 0; aspect-ratio: 16 / 10; }
+  .town.t3 .t3-copy, .town.t3 .town-room[data-layout="frame"] .t3-copy { display: flex; flex-direction: column; padding: 22px 28px 28px; }
+  .town.t3 .t3-actions, .town.t3 .town-room[data-layout="frame"] .t3-actions { flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 18px; padding-top: 18px; max-width: none; border-top: 1px solid var(--t3-line); }
+}
+/* 横向きのスマホ・背の低い画面：カードを小さく */
+@media (max-height: 520px) and (min-width: 601px) {
+  .town.t3 .t3-card { max-height: calc(100% - 24px); width: min(900px, calc(100% - 40px)); }
+  .town.t3 .t3-frame { margin: 12px 12px 12px 0; aspect-ratio: auto; height: calc(100vh - 48px); max-height: 340px; }
+  .town.t3 .t3-copy { padding: 20px 22px 20px 26px; }
+  .town.t3 .t3-title { font-size: 24px; }
+  .town.t3 .t3-actions { margin-top: 14px; padding-top: 14px; gap: 8px; }
+}
+
+/* 区間2の town.css の :hover（色が変わる）を、指の所では消す。マウスのある所だけ下の :hover */
+.town.t3 .town-label:hover { background: var(--t3-paper); color: var(--t3-navy); }
+.town.t3 .town-tag .town-go:hover { background: var(--t3-red); }
+.town.t3 .town-close:hover { background: var(--t3-navy); border-color: var(--t3-navy); color: var(--t3-cream); }
+.town.t3 .town-room .town-back:hover { background: transparent; color: var(--t3-navy); }
+.town.t3 .town-room .town-go:hover { background: var(--t3-navy); border-color: var(--t3-navy); color: var(--t3-cream); }
+/* 担当A の街（is-k3）：入れ替わりが済むまで（is-live の前）は案内を出さない（区間2と同じ） */
+.town.t3.is-k3:not(.is-live) .town-help { opacity: 0; }
+/* マウスのある所だけ :hover（スマホで押した後に色が残らないように） */
+@media (hover: hover) {
+  .town.t3 .town-close:hover { background: var(--t3-amber); border-color: var(--t3-amber); color: var(--t3-navy); }
+  .town.t3 .town-help.is-faint:hover { opacity: 1; transition-duration: .2s; }
+  .town.t3 .town-label:hover { background: var(--t3-navy); color: var(--t3-cream); }
+  .town.t3 .town-label:hover .t3-dot { box-shadow: 0 0 0 3px rgba(246, 234, 214, .25); }
+  .town.t3 .town-tag .town-go:hover { background: var(--t3-navy); }
+  .town.t3 .town-tag .town-go:hover::after { transform: translateX(3px); }
+  .town.t3 .town-room .town-go:hover { background: var(--t3-amber); border-color: var(--t3-amber); color: var(--t3-navy); }
+  .town.t3 .town-room .town-go:hover::after { color: var(--t3-navy); transform: translateX(4px); }
+  .town.t3 .town-room .town-back:hover { background: var(--t3-navy); color: var(--t3-cream); }
+}
+
+/* 中の場面の間は、十字のボタン（担当B の .town-pad）・跳ぶ・視点を隠す（区間2どおり。下のボタンと重ねない） */
+.town.t3.is-room .town-pad, .town.t3.is-room .town-pad-act, .town.t3.is-room .town-jump, .town.t3.is-room .town-view { display: none !important; }
+
+/* ── 動きを減らす設定・claice-motion=off：開く・閉じる・層の視差・札の出方を止める（切り替え） ── */
+.town.t3.t3-still .t3-scrim, .town.t3.t3-still .t3-card, .town.t3.t3-still .t3-layer, .town.t3.t3-still .town-help, .town.t3.is-still .t3-scrim, .town.t3.is-still .t3-card, .town.t3.is-still .t3-layer { transition: none !important; animation: none !important; }
+.town.t3.t3-still .town-tag .town-go.is-pop, .town.t3.is-still .town-tag .town-go.is-pop { animation: none !important; }
+.town.t3.t3-still .t3-layer, .town.t3.is-still .t3-layer { transform: scale(calc(1 + var(--d, 0) * .04)) !important; }
+@media (prefers-reduced-motion: reduce) {
+  .town.t3 .t3-scrim, .town.t3 .t3-card, .town.t3 .t3-layer, .town.t3 .town-help, .town.t3 .town-label, .town.t3 .town-close, .town.t3 .town-tag .town-go, .town.t3 .town-tag .town-go::after, .town.t3 .town-room .town-go::after { transition: none !important; animation: none !important; }
+  .town.t3 .t3-layer { transform: scale(calc(1 + var(--d, 0) * .04)) !important; }
+}
+/* backdrop-filter の効かないブラウザ：ぼかしの代わりに少し濃く */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .town.t3 .t3-scrim { background: rgba(24, 35, 63, .56); }
+}
