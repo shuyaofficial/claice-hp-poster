@@ -23,9 +23,24 @@ const Q = new URLSearchParams(location.search);
   const btn = document.querySelector('#map .map-enter');
   let gl = false;
   try { gl = !!document.createElement('canvas').getContext('webgl2'); } catch { /* WebGL なし */ }
-  if (btn && gl && document.getElementById('town')) {
+  // 2026-12-02 本人の答え（第9版「HP に入れる」）：「この街に入る」の先は、歩ける紙の街（papermap/walk.html）。
+  // 今の3Dの街は控えとして ?town=3d の時だけ開く。押すと地図の紙が一度めくれるように生成りでふさいでから移る
+  const PAPER = !Q.has('town') || Q.get('town') !== '3d';
+  if (btn && gl && (PAPER || document.getElementById('town'))) {
     btn.hidden = false;
-    btn.addEventListener('click', () => load().then((m) => m.open()));
+    if (PAPER) {
+      const url = new URL('../papermap/walk.html', import.meta.url).href;
+      btn.addEventListener('click', () => {
+        const still = !motion().auto;
+        if (still) { location.href = url; return; }
+        const veil = document.createElement('div');
+        veil.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#f3e6d0;opacity:0;transition:opacity .42s ease;pointer-events:none';
+        document.body.append(veil); requestAnimationFrame(() => { veil.style.opacity = '1'; });
+        setTimeout(() => { location.href = url; }, 440);
+        addEventListener('pageshow', (e) => { if (e.persisted) veil.remove(); }, { once: true });   // 戻るで戻った時に覆いを残さない
+      });
+      btn.addEventListener('pointerenter', () => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = url; document.head.append(l); }, { once: true });
+    } else btn.addEventListener('click', () => load().then((m) => m.open()));
   }
   if (Q.has('debug3d')) { // 検査の窓口（中身は app.js の api）
     const A = { destinations: DEST.map((d) => ({ ...d })) };

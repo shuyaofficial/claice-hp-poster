@@ -61,8 +61,9 @@ export class Labels {
   arrive(id, show = true, focus = false) {
     for (const [k, t] of Object.entries(this.tags)) {
       const on = k === id && show;
+      const shown = !t.go.hidden; // 既に出ている時は出し直さない（着いた知らせが2回来ると、紙の起き上がりが2回になる。2026-12-01）
       if (t.go.hidden === on) { t.go.hidden = !on; t.w = 0; } // 大きさが変わるので測り直す
-      if (on) { t.go.classList.remove('is-pop'); void t.go.offsetWidth; t.go.classList.add('is-pop'); }
+      if (on && !shown) { t.go.classList.remove('is-pop'); void t.go.offsetWidth; t.go.classList.add('is-pop'); }
       t.tag.classList.toggle('is-here', k === id);
       if (on && focus) t.go.focus({ preventScroll: true });
     }

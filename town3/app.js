@@ -258,7 +258,9 @@ export async function open() {
   const intro = new Image(); intro.className = 'town-intro'; intro.alt = ''; intro.decoding = 'sync';
   intro.src = (plateImg && (plateImg.currentSrc || plateImg.src)) || 'poster/map-1536.webp';
   town.prepend(intro);
-  const r = plateImg ? plateImg.getBoundingClientRect() : null;
+  // 2026-12-01：地図が組み上がる動画のときは img が隠れている（大きさ0）。見えている方（動画）の位置から広げる
+  const shown = plateImg && plateImg.getBoundingClientRect().width > 0 ? plateImg : (sec && sec.querySelector('.map-plate .map-video')) || plateImg;
+  const r = shown ? shown.getBoundingClientRect() : null;
   const status = town.querySelector('.town-status');
   status.textContent = '街を読み込んでいます…';
   const grow = new Promise((res) => {

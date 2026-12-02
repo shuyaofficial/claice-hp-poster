@@ -57,7 +57,11 @@
 .town.t3 .town-tag .town-go { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--t3-red); color: #fff; font: 700 14px/1.2 var(--t3-sans); letter-spacing: .04em; text-decoration: none; box-shadow: 0 6px 16px rgba(176, 68, 42, .32); transition: background .16s; }
 .town.t3 .town-tag .town-go::after { content: "→"; transition: transform .18s var(--t3-ease); }
 .town.t3 .town-tag .town-go[hidden] { display: none; }
-.town.t3 .town-tag .town-go.is-pop { animation: t3-pop .32s var(--t3-ease) both; }
+/* 着いた時：札は下の折り目から、「このページへ」は上の折り目から、紙のように起き上がる（2026-12-01 本人採用。papercraft の法則10：回転だけ・行き過ぎ約10%・約1秒で止まる・0.08秒ずらす。影は紫紺） */
+.town.t3 .town-tag.is-here .town-label { transform-origin: 50% 100%; animation: t3-rise .95s cubic-bezier(.3,.7,.4,1) both; box-shadow: 0 1px 0 rgb(58 40 28 / .55), 0 5px 8px -3px rgb(43 40 92 / .38); }
+.town.t3 .town-tag .town-go.is-pop { transform-origin: 50% 0; animation: t3-drop .95s cubic-bezier(.3,.7,.4,1) .08s both; box-shadow: 0 1px 0 rgb(58 40 28 / .5), 0 6px 10px -4px rgb(43 40 92 / .4); }
+@keyframes t3-rise { 0% { transform: perspective(420px) rotateX(-86deg); } 52% { transform: perspective(420px) rotateX(9deg); } 70% { transform: perspective(420px) rotateX(-3.5deg); } 85% { transform: perspective(420px) rotateX(1.2deg); } 100% { transform: none; } }
+@keyframes t3-drop { 0% { transform: perspective(420px) rotateX(86deg); } 52% { transform: perspective(420px) rotateX(-9deg); } 70% { transform: perspective(420px) rotateX(3.5deg); } 85% { transform: perspective(420px) rotateX(-1.2deg); } 100% { transform: none; } }
 @keyframes t3-pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 /* スマホの遠い札：小さな札（点＋向きの三角）。文字は見えないがボタンの中に残す（読み上げ・検査の名前は同じ） */
 .town.t3 .town-tag.is-far .town-label { min-height: 32px; padding: 4px 10px 4px 9px; gap: 6px; opacity: .94; }
@@ -168,7 +172,7 @@
 
 /* ── 動きを減らす設定・claice-motion=off：開く・閉じる・層の視差・札の出方を止める（切り替え） ── */
 .town.t3.t3-still .t3-scrim, .town.t3.t3-still .t3-card, .town.t3.t3-still .t3-layer, .town.t3.t3-still .town-help, .town.t3.is-still .t3-scrim, .town.t3.is-still .t3-card, .town.t3.is-still .t3-layer { transition: none !important; animation: none !important; }
-.town.t3.t3-still .town-tag .town-go.is-pop, .town.t3.is-still .town-tag .town-go.is-pop { animation: none !important; }
+.town.t3.t3-still .town-tag .town-go.is-pop, .town.t3.is-still .town-tag .town-go.is-pop, .town.t3.t3-still .town-tag.is-here .town-label, .town.t3.is-still .town-tag.is-here .town-label { animation: none !important; }
 .town.t3.t3-still .t3-layer, .town.t3.is-still .t3-layer { transform: scale(calc(1 + var(--d, 0) * .04)) !important; }
 @media (prefers-reduced-motion: reduce) {
   .town.t3 .t3-scrim, .town.t3 .t3-card, .town.t3 .t3-layer, .town.t3 .town-help, .town.t3 .town-label, .town.t3 .town-close, .town.t3 .town-tag .town-go, .town.t3 .town-tag .town-go::after, .town.t3 .town-room .town-go::after { transition: none !important; animation: none !important; }
@@ -178,3 +182,27 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .town.t3 .t3-scrim { background: rgba(24, 35, 63, .56); }
 }
+
+/* ── 紙の札（2026-12-01 作り直し）：本人「ボタンや札がダサい・モダンに・AI感をなくして」。地図の「この街に入る」・番号と同じ紙。
+   紙は papercraft の paperSheet で作った生成り・朱・紺・琥珀（poster/paper-*.webp）。切り口の細い茶の線、光の側の明るい縁、右下へ落ちる世界の色の影。字は明朝 */
+.town.t3 { --pp-cream: url("../poster/paper-cream.webp") 0 0 / 200px, #f3e6d0; --pp-red: url("../poster/paper-red.webp") 0 0 / 160px, #c4513a; --pp-navy: url("../poster/paper-navy.webp") 0 0 / 160px, #24304f; --pp-amber: url("../poster/paper-amber.webp") 0 0 / 160px, #e3a23e;
+  --pp-cream-sh: inset 1px 1px 0 rgb(251 246 234 / .75), 0 0 0 1px rgb(74 44 34 / .8), 1px 1px 0 1px rgb(74 44 34 / .8), 1px 2px 0 1px #cdb894, 2px 3px 2px rgb(74 44 34 / .45), 10px 14px 22px rgb(43 40 92 / .28); --pp-red-sh: inset 1px 1px 0 rgb(251 246 234 / .75), 0 0 0 1px rgb(74 44 34 / .8), 1px 1px 0 1px rgb(74 44 34 / .8), 1px 2px 0 1px #8a3826, 2px 3px 2px rgb(74 44 34 / .45), 10px 14px 22px rgb(43 40 92 / .28); --pp-navy-sh: inset 1px 1px 0 rgb(255 255 255 / .12), 0 0 0 1px rgb(12 16 30 / .85), 1px 1px 0 1px rgb(12 16 30 / .85), 1px 2px 0 1px #141b30, 2px 3px 2px rgb(74 44 34 / .45), 10px 14px 22px rgb(43 40 92 / .28); --pp-press: inset 1px 1px 0 rgb(251 246 234 / .75), 0 0 0 1px rgb(74 44 34 / .8), 1px 1px 1px rgb(74 44 34 / .45); }
+.town.t3 .town-title { border-radius: 2px; background: var(--pp-cream); box-shadow: var(--pp-cream-sh); letter-spacing: .08em; }
+.town.t3 .town-title::before { width: 10px; height: 10px; background: var(--pp-red); box-shadow: inset 0 0 0 1px rgb(90 30 18 / .6); }
+.town.t3 .town-close { border: 0; border-radius: 3px; background: var(--pp-navy); color: #f3e6d0; font-family: var(--t3-display); letter-spacing: .08em; box-shadow: var(--pp-navy-sh); transition: transform .08s; }
+.town.t3 .town-close:hover { transform: translateY(-1px); background: var(--pp-navy); color: #f3e6d0; }
+.town.t3 .town-close:active, .town.t3 .town-label:active, .town.t3 .town-tag .town-go:active { transform: translate(1px, 2px); box-shadow: var(--pp-press); }
+.town.t3 .town-help, .town.t3 .town-status { border-radius: 3px; background: var(--pp-cream); box-shadow: var(--pp-cream-sh); }
+.town.t3 .town-help kbd { border: 0; border-radius: 3px; background: url("../poster/paper-cream.webp") 40px 0 / 200px, #fbf3e4; box-shadow: inset 0 0 0 1px rgb(92 62 38 / .45), 0 2px 0 rgb(92 62 38 / .35); font-family: var(--t3-en); }
+/* 行き先の札：建物に立てた小さな紙の旗（細い棒の上の短冊）。印は朱の紙の丸 */
+.town.t3 .town-label { border: 0; border-radius: 2px; background: var(--pp-cream); color: #2a2338; font: 700 14px/1.3 var(--t3-display); letter-spacing: .05em; box-shadow: var(--pp-cream-sh); }
+.town.t3 .town-label::after { left: 50%; bottom: -12px; width: 2px; height: 12px; background: #6b4a30; border: 0; transform: translateX(-50%); box-shadow: 1px 0 0 rgb(46 36 24 / .25); }
+.town.t3 .t3-dot { width: 12px; height: 12px; background: radial-gradient(circle, transparent 0 2.6px, rgb(251 243 228 / .85) 3px 3.8px, transparent 4.2px), var(--pp-red); box-shadow: inset 0 0 0 1px rgb(90 30 18 / .6); }
+.town.t3 .town-tag.is-target .town-label { background: var(--pp-amber); color: #1e2b50; }
+.town.t3 .town-tag.is-here .t3-dot { background: radial-gradient(circle, transparent 0 2.6px, rgb(30 43 80 / .6) 3px 3.8px, transparent 4.2px), var(--pp-amber); box-shadow: inset 0 0 0 1px rgb(120 70 10 / .6); }
+.town.t3 .town-tag.is-here .town-label { box-shadow: var(--pp-cream-sh); }
+.town.t3 .town-tag .town-go { border-radius: 3px; background: var(--pp-red); color: #fbf3e4; font: 700 15px/1.2 var(--t3-display); letter-spacing: .08em; box-shadow: var(--pp-red-sh); }
+.town.t3 .town-tag .town-go.is-pop { box-shadow: var(--pp-red-sh); }
+.town.t3 .town-tag.is-far .town-label::after { background: none; box-shadow: none; }
+.town.t3 .town-tag.is-off .town-label::after { background: none; box-shadow: none; }
+.town.t3 .town-label:focus-visible, .town.t3 .town-go:focus-visible, .town.t3 .town-close:focus-visible { outline: 2px dashed #5a3a28; outline-offset: 3px; }
